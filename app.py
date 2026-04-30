@@ -1,5 +1,10 @@
 import os
 import tempfile
+import warnings
+
+# Suppress transformers deprecation warnings about __path__ access
+warnings.filterwarnings("ignore", category=DeprecationWarning, module="transformers")
+warnings.filterwarnings("ignore", message=".*Accessing `__path__` from.*")
 
 import streamlit as st
 
